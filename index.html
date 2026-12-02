@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ECO LIFE</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#1f3d2b;--o:#6b7a3a;--b:#e9dfc8;--m:#f6f1e4;--w:#fff;--ink:#1d2a21;--card:#fff;--line:#d9d0b8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--g:#a9c98f;--o:#b4c46a;--b:#26342b;--m:#17211a;--w:#101812;--ink:#ece6d4;--card:#1f2c23;--line:#34443a}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;font-family:"Noto Sans",system-ui,sans-serif;background:var(--m);color:var(--ink);line-height:1.6}
+h1,h2,h3{font-family:"Noto Serif",Georgia,serif;line-height:1.2;margin:0 0 .5em}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+header{position:sticky;top:0;z-index:20;background:var(--m);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;height:64px}
+.logo{font-family:"Noto Serif",serif;font-weight:700;font-size:1.4rem;color:var(--g);text-decoration:none;margin-right:auto}
+nav{display:flex;gap:20px}nav a{color:var(--ink);text-decoration:none;font-weight:500}nav a:hover{color:var(--o)}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.lang button{background:none;border:0;padding:6px 10px;cursor:pointer;font-weight:700;font-size:.8rem}
+.lang button.on{background:var(--g);color:var(--m)}
+.ic{background:none;border:0;cursor:pointer;position:relative;padding:6px;display:grid;place-items:center;color:var(--ink)}
+.ic:hover{color:var(--o)}.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cnt{position:absolute;top:-2px;right:-4px;background:var(--o);color:#fff;border-radius:99px;font-size:.7rem;min-width:18px;height:18px;display:grid;place-items:center}
+#burger{display:none}
+.btn{display:inline-block;background:var(--g);color:var(--m);border:0;border-radius:99px;padding:12px 26px;font-weight:700;cursor:pointer;text-decoration:none;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--o);color:#fff}
+.hero{background:linear-gradient(135deg,var(--g),#3b5a2e 60%,var(--o));color:#f6f1e4;padding:88px 0 96px;border-radius:0 0 40px 40px;overflow:hidden;position:relative}
+:root:not([data-theme="light"]) .hero{color:#f6f1e4}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+.hero h1{font-size:clamp(2.2rem,5vw,3.8rem);animation:rise .9s both}
+.hero p{max-width:46ch;font-size:1.1rem;opacity:.92;animation:rise .9s .15s both}
+.hero .btn{background:var(--b);color:#1f3d2b;animation:rise .9s .3s both}
+.hero .btn:hover{background:#fff}
+.leafs{font-size:clamp(6rem,16vw,11rem);text-align:center;filter:drop-shadow(0 12px 24px rgba(0,0,0,.25))}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.grid{display:grid;gap:20px}
+.ben{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.ben div{background:var(--b);border-radius:24px;padding:24px}.ben b{font-size:2rem;display:block}
+.prods{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.card{background:var(--card);border-radius:24px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(31,61,43,.15)}
+.pic{height:170px;display:grid;place-items:center;font-size:4.5rem}
+.card .body{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:1.05rem;margin:0}.card p{margin:0;font-size:.9rem;opacity:.8;flex:1}
+.price{font-weight:700;color:var(--o);font-size:1.1rem}
+.card .btn{padding:10px 16px;font-size:.9rem}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px;align-items:center}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;cursor:pointer;font-size:.88rem}
+.chip.on{background:var(--g);color:var(--m);border-color:var(--g)}
+input,textarea{width:100%;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+#q{max-width:280px}
+.phil{background:var(--b);border-radius:40px}
+.phil .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.phil h2{grid-column:1/-1}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:28px}
+.row{margin-bottom:20px}.row label{display:flex;justify-content:space-between;font-weight:500}
+input[type=range]{padding:0;accent-color:var(--o)}
+.stats{display:grid;gap:14px}
+.stat{background:var(--g);color:var(--m);border-radius:20px;padding:18px 22px}
+:root:not([data-theme="light"]) .stat{color:#101812}
+.stat b{font-size:2rem;font-family:"Noto Serif",serif;display:block}
+.small{font-size:.82rem;opacity:.75}
+form{display:grid;gap:14px}.err{color:#b3402a;font-size:.82rem;min-height:1em}
+.ok{background:var(--o);color:#fff;border-radius:14px;padding:12px 16px;display:none}
+footer{background:var(--g);color:#e9dfc8;padding:40px 0;margin-top:32px}
+:root:not([data-theme="light"]) footer{background:#0c120e}
+footer a{color:inherit}.soc{display:flex;gap:14px;margin-top:8px}
+.drawer{position:fixed;inset:0 0 0 auto;width:min(420px,100%);background:var(--m);z-index:40;transform:translateX(100%);transition:transform .3s;padding:20px;padding-top:calc(20px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.25)}
+.drawer.open{transform:none}
+.items{flex:1;overflow:auto}
+.it{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.it .e{font-size:2rem}.it .n{flex:1;font-size:.9rem}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:none}.veil.on{display:block}
+dialog{border:0;border-radius:28px;padding:28px;max-width:440px;width:92%;background:var(--m);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--g);color:var(--m);padding:12px 22px;border-radius:99px;z-index:60;transition:transform .3s}
+:root:not([data-theme="light"]) #toast{color:#101812}
+#toast.on{transform:translate(-50%,0)}
+#top{position:fixed;right:18px;bottom:80px;width:44px;height:44px;border-radius:50%;border:0;background:var(--o);color:#fff;cursor:pointer;display:none;z-index:15;font-size:1.2rem}
+@media(max-width:820px){
+ #burger{display:grid}
+ nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--m);flex-direction:column;padding:16px 20px;border-bottom:1px solid var(--line)}
+ nav.open{display:flex}
+ .hero .wrap,.calc{grid-template-columns:1fr}.leafs{order:-1;font-size:5rem}
+ .hero{padding:48px 0 56px}section{padding:44px 0}
+ .bar{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:8px;gap:6px 8px}.lang{order:10;flex:0 0 auto}.lang button{padding:6px 12px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+ <a class="logo" href="#top-of-page">ECO LIFE</a>
+ <nav id="nav"><a href="#catalog" data-i="nCat"></a><a href="#footprint" data-i="nCalc"></a><a href="#philosophy" data-i="nPhil"></a><a href="#contact" data-i="nContact"></a></nav>
+ <div class="lang" id="lang"><button data-l="kk">ҚАЗ</button><button data-l="ru">РУС</button><button data-l="en">ENG</button></div>
+ <button class="ic" id="bSearch" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+ <button class="ic" id="bUser" aria-label="Profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></button>
+ <button class="ic" id="bCart" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.5 11h10L20 7H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg><span class="cnt" id="cnt">0</span></button>
+ <button class="ic" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+
+<main id="top-of-page">
+<div class="hero"><div class="wrap">
+ <div><h1 data-i="h1"></h1><p data-i="h1p"></p><a class="btn" href="#catalog" data-i="toCat"></a></div>
+ <div class="leafs" aria-hidden="true">🌿</div>
+</div></div>
+
+<section><div class="wrap grid ben">
+ <div><b>♻️</b><h3 data-i="b1t"></h3><span data-i="b1"></span></div>
+ <div><b>🚚</b><h3 data-i="b2t"></h3><span data-i="b2"></span></div>
+ <div><b>🌱</b><h3 data-i="b3t"></h3><span data-i="b3"></span></div>
+ <div><b>🤝</b><h3 data-i="b4t"></h3><span data-i="b4"></span></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><h2 data-i="popular"></h2><div class="grid prods" id="pop"></div></div></section>
+
+<section id="catalog"><div class="wrap">
+ <h2 data-i="nCat"></h2>
+ <div class="tools"><input id="q" type="search" data-ph="search"><div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
+ <div class="grid prods" id="list"></div><p id="none" data-i="none" style="display:none"></p>
+</div></section>
+
+<section id="philosophy"><div class="wrap" style="padding-top:8px;padding-bottom:8px">
+ <div class="phil"><div class="wrap" style="padding-top:48px;padding-bottom:48px">
+  <h2 data-i="philT"></h2>
+  <div><h3>Refuse</h3><p data-i="p1"></p></div><div><h3>Reduce</h3><p data-i="p2"></p></div>
+  <div><h3>Reuse</h3><p data-i="p3"></p></div><div><h3>Recycle</h3><p data-i="p4"></p></div>
+ </div></div>
+</div></section>
+
+<section id="footprint"><div class="wrap">
+ <h2 data-i="calcT"></h2>
+ <div class="calc">
+  <div class="panel">
+   <div class="row"><label><span data-i="cBottle"></span><b id="vB">7</b></label><input type="range" id="rB" min="0" max="21" value="7"></div>
+   <div class="row"><label><span data-i="cBag"></span><b id="vG">5</b></label><input type="range" id="rG" min="0" max="21" value="5"></div>
+   <div class="row"><label><span data-i="cCup"></span><b id="vC">3</b></label><input type="range" id="rC" min="0" max="21" value="3"></div>
+   <button class="btn" id="calc" data-i="calcBtn"></button>
+   <p class="small" data-i="coef"></p>
+  </div>
+  <div class="stats">
+   <div class="stat"><span data-i="sWeek"></span><b id="oW">—</b><span class="small" id="oM"></span></div>
+   <div class="stat"><span data-i="sItems"></span><b id="oI">—</b></div>
+   <div class="stat" style="background:var(--o);color:#fff"><span data-i="sYear"></span><b id="oY">—</b><span class="small" data-i="approx"></span></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="contact"><div class="wrap" style="max-width:640px">
+ <h2 data-i="nContact"></h2>
+ <form id="cf" novalidate>
+  <div><input id="cn" data-ph="fName"><div class="err" id="e1"></div></div>
+  <div><input id="cp" type="tel" data-ph="fPhone"><div class="err" id="e2"></div></div>
+  <div><input id="ce" type="email" data-ph="fEmail"><div class="err" id="e3"></div></div>
+  <div><textarea id="cm" rows="4" data-ph="fMsg"></textarea><div class="err" id="e4"></div></div>
+  <button class="btn" data-i="send"></button><div class="ok" id="cok" data-i="sent"></div>
+ </form>
+</div></section>
+</main>
+
+<footer><div class="wrap grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+ <div><b style="font-family:'Noto Serif',serif;font-size:1.3rem">ECO LIFE</b><p class="small" data-i="foot"></p></div>
+ <div>📍 Astana, Kazakhstan<br>📞 +7 700 000 00 00<br>✉️ hello@ecolife.kz</div>
+ <div><span data-i="follow"></span><div class="soc"><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a><a href="https://t.me/" target="_blank" rel="noopener">Telegram</a><a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a></div></div>
+</div></footer>
+
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+ <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0" data-i="cart"></h2><button class="ic" id="xCart" aria-label="Close">✕</button></div>
+ <div class="items" id="items"></div>
+ <div style="padding-top:12px"><div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:12px"><span data-i="total"></span><span id="total"></span></div><button class="btn" id="checkout" style="width:100%" data-i="order"></button></div>
+</aside>
+
+<dialog id="dlg"><form id="of" novalidate>
+ <h2 data-i="order"></h2>
+ <div><input id="on" data-ph="fName"><div class="err" id="o1"></div></div>
+ <div><input id="op" type="tel" data-ph="fPhone"><div class="err" id="o2"></div></div>
+ <div><input id="oa" data-ph="fAddr"><div class="err" id="o3"></div></div>
+ <div style="display:flex;gap:10px"><button class="btn" data-i="confirm"></button><button type="button" class="chip" id="xo" data-i="cancel"></button></div>
+</form><div id="done" style="display:none;text-align:center"><div style="font-size:3rem">🌍</div><h2 data-i="thanks"></h2><p data-i="thanksP"></p><button class="btn" id="xd" data-i="close"></button></div></dialog>
+
+<div id="toast" role="status"></div>
+<button id="top" aria-label="Up">↑</button>
+
+<script>
+const T={
+ru:{nCat:"Каталог",nCalc:"Мой след",nPhil:"Zero Waste",nContact:"Контакты",h1:"Маленькие шаги — большие перемены",h1p:"Zero Waste — это не про идеальность, а про привычки: каждая многоразовая вещь заменяет сотни одноразовых.",toCat:"Перейти в каталог",
+b1t:"Без пластика",b1:"Только многоразовые и натуральные материалы.",b2t:"Доставка по Казахстану",b2:"В бумажной упаковке, без лишнего пластика.",b3t:"Честный состав",b3:"Бамбук, стекло, органический хлопок, нержавеющая сталь.",b4t:"Гарантия",b4:"Вернём деньги в течение 14 дней.",
+popular:"Популярные товары",none:"Ничего не найдено. Попробуйте другой запрос.",search:"Поиск по названию",all:"Все",add:"Добавить в корзину",added:"Добавлено в корзину",
+c1:"Бутылки",c2:"Эко-сумки",c3:"Зубные щётки",c4:"Стаканы",c5:"Приборы",c6:"Диски для макияжа",c7:"Контейнеры",c8:"Мешочки",
+philT:"Философия Zero Waste",p1:"Отказывайтесь от того, что вам не нужно: пакетов, трубочек, лишней упаковки.",p2:"Покупайте меньше и осознанно — только то, что действительно используете.",p3:"Выбирайте вещи, которые служат годами, и чините их.",p4:"Сортируйте остаток и отдавайте в переработку.",
+calcT:"Мой экологический след",cBottle:"Бутылка вместо одноразовой, раз в неделю",cBag:"Эко-сумка вместо пакета, раз в неделю",cCup:"Многоразовый стакан вместо одноразового, раз в неделю",calcBtn:"Рассчитать",
+coef:"Условные коэффициенты: бутылка — 0,083 кг CO₂, пакет — 0,033 кг CO₂, стакан — 0,11 кг CO₂ за одну замену. Это приблизительные оценки.",
+sWeek:"Сэкономлено CO₂ за неделю",sItems:"Заменено одноразовых предметов за год",sYear:"CO₂ за год",approx:"Приблизительная оценка",wk:"в неделю",mo:"в месяц",kg:"кг",pcs:"шт.",
+fName:"Ваше имя",fPhone:"Телефон",fEmail:"Электронная почта",fMsg:"Сообщение или вопрос",fAddr:"Адрес доставки",send:"Отправить",sent:"Спасибо! Мы ответим в ближайшее время.",
+req:"Заполните это поле",badPhone:"Введите номер телефона (минимум 10 цифр)",badMail:"Введите корректный email",
+foot:"Товары без отходов для повседневной жизни.",follow:"Мы в соцсетях",cart:"Корзина",total:"Итого",order:"Оформить заказ",empty:"Корзина пуста",confirm:"Подтвердить заказ",cancel:"Отмена",thanks:"Заказ оформлен!",thanksP:"Мы свяжемся с вами для подтверждения доставки.",close:"Закрыть",orders:"Оформлено заказов",},
+kk:{nCat:"Каталог",nCalc:"Менің ізім",nPhil:"Zero Waste",nContact:"Байланыс",h1:"Кішкентай қадамдар — үлкен өзгерістер",h1p:"Zero Waste — мінсіздік емес, әдет: әр қайта қолданылатын зат жүздеген бір реттік затты алмастырады.",toCat:"Каталогқа өту",
+b1t:"Пластиксіз",b1:"Тек қайта қолданылатын және табиғи материалдар.",b2t:"Қазақстан бойынша жеткізу",b2:"Қағаз қаптамада, артық пластиксіз.",b3t:"Адал құрам",b3:"Бамбук, шыны, органикалық мақта, тот баспайтын болат.",b4t:"Кепілдік",b4:"14 күн ішінде ақшаны қайтарамыз.",
+popular:"Танымал тауарлар",none:"Ештеңе табылмады. Басқа сұранысты көріңіз.",search:"Атауы бойынша іздеу",all:"Барлығы",add:"Себетке қосу",added:"Себетке қосылды",
+c1:"Бөтелкелер",c2:"Эко-сөмкелер",c3:"Тіс щеткалары",c4:"Стақандар",c5:"Құралдар",c6:"Макияж дискілері",c7:"Контейнерлер",c8:"Қалталар",
+philT:"Zero Waste философиясы",p1:"Қажетсізден бас тартыңыз: пакеттер, түтікшелер, артық қаптама.",p2:"Аз және саналы сатып алыңыз — шынымен қолданатыныңызды ғана.",p3:"Жылдар бойы қызмет ететін заттарды таңдаңыз және жөндеңіз.",p4:"Қалғанын сұрыптап, қайта өңдеуге беріңіз.",
+calcT:"Менің экологиялық ізім",cBottle:"Бір реттіктің орнына бөтелке, аптасына рет",cBag:"Пакеттің орнына эко-сөмке, аптасына рет",cCup:"Бір реттіктің орнына қайта қолданылатын стақан, аптасына рет",calcBtn:"Есептеу",
+coef:"Шартты коэффициенттер: бөтелке — 0,083 кг CO₂, пакет — 0,033 кг CO₂, стақан — 0,11 кг CO₂ бір ауыстыруға. Бұл шамамен алынған бағалар.",
+sWeek:"Аптасына үнемделген CO₂",sItems:"Жылына ауыстырылған бір реттік заттар",sYear:"Жылдық CO₂",approx:"Шамамен алынған баға",wk:"аптасына",mo:"айына",kg:"кг",pcs:"дана",
+fName:"Атыңыз",fPhone:"Телефон",fEmail:"Электрондық пошта",fMsg:"Хабарлама немесе сұрақ",fAddr:"Жеткізу мекенжайы",send:"Жіберу",sent:"Рахмет! Жақында жауап береміз.",
+req:"Бұл өрісті толтырыңыз",badPhone:"Телефон нөмірін енгізіңіз (кемінде 10 цифр)",badMail:"Дұрыс email енгізіңіз",
+foot:"Күнделікті өмірге арналған қалдықсыз тауарлар.",follow:"Әлеуметтік желілерде",cart:"Себет",total:"Барлығы",order:"Тапсырыс беру",empty:"Себет бос",confirm:"Тапсырысты растау",cancel:"Бас тарту",thanks:"Тапсырыс рәсімделді!",thanksP:"Жеткізуді растау үшін сізбен байланысамыз.",close:"Жабу",orders:"Рәсімделген тапсырыс",},
+en:{nCat:"Catalog",nCalc:"My footprint",nPhil:"Zero Waste",nContact:"Contact",h1:"Small steps, big change",h1p:"Zero Waste isn’t about being perfect, it’s about habits: every reusable item replaces hundreds of disposable ones.",toCat:"Browse the catalog",
+b1t:"Plastic-free",b1:"Only reusable and natural materials.",b2t:"Delivery across Kazakhstan",b2:"In paper packaging, no extra plastic.",b3t:"Honest materials",b3:"Bamboo, glass, organic cotton, stainless steel.",b4t:"Guarantee",b4:"Money back within 14 days.",
+popular:"Popular products",none:"Nothing found. Try another search.",search:"Search by name",all:"All",add:"Add to cart",added:"Added to cart",
+c1:"Bottles",c2:"Eco bags",c3:"Toothbrushes",c4:"Cups",c5:"Cutlery",c6:"Makeup pads",c7:"Containers",c8:"Produce bags",
+philT:"The Zero Waste philosophy",p1:"Say no to what you don’t need: bags, straws, extra packaging.",p2:"Buy less and buy with intention, only what you will really use.",p3:"Choose things that last for years, and repair them.",p4:"Sort what’s left and send it to recycling.",
+calcT:"My ecological footprint",cBottle:"Bottle instead of disposable, times a week",cBag:"Eco bag instead of plastic bag, times a week",cCup:"Reusable cup instead of disposable, times a week",calcBtn:"Calculate",
+coef:"Conventional factors: bottle 0.083 kg CO₂, bag 0.033 kg CO₂, cup 0.11 kg CO₂ per replacement. These are approximate estimates.",
+sWeek:"CO₂ saved per week",sItems:"Disposable items replaced per year",sYear:"CO₂ per year",approx:"Approximate estimate",wk:"per week",mo:"per month",kg:"kg",pcs:"pcs",
+fName:"Your name",fPhone:"Phone",fEmail:"Email",fMsg:"Message or question",fAddr:"Delivery address",send:"Send",sent:"Thank you! We will reply soon.",
+req:"Please fill in this field",badPhone:"Enter a phone number (at least 10 digits)",badMail:"Enter a valid email",
+foot:"Waste-free goods for everyday life.",follow:"Follow us",cart:"Cart",total:"Total",order:"Place order",empty:"Your cart is empty",confirm:"Confirm order",cancel:"Cancel",thanks:"Order placed!",thanksP:"We will contact you to confirm delivery.",close:"Close",orders:"Orders placed",}};
+const P=[
+{id:1,c:1,p:7900,e:"🍶",bg:"#cfdcb4",n:{ru:"Стальная бутылка 500 мл",kk:"Болат бөтелке 500 мл",en:"Steel bottle 500 ml"},d:{ru:"Держит тепло 12 часов, холод — 24.",kk:"Жылуды 12 сағат, суықты 24 сағат сақтайды.",en:"Keeps hot for 12 hours, cold for 24."}},
+{id:2,c:2,p:3500,e:"👜",bg:"#e9dfc8",n:{ru:"Сумка из органического хлопка",kk:"Органикалық мақта сөмкесі",en:"Organic cotton tote"},d:{ru:"Выдерживает до 15 кг, стирается.",kk:"15 кг-ға дейін көтереді, жуылады.",en:"Holds up to 15 kg, machine washable."}},
+{id:3,c:3,p:1200,e:"🪥",bg:"#d8d2a6",n:{ru:"Бамбуковая зубная щётка",kk:"Бамбук тіс щеткасы",en:"Bamboo toothbrush"},d:{ru:"Биоразлагаемая ручка, мягкая щетина.",kk:"Биоыдырайтын тұтқа, жұмсақ қылшық.",en:"Biodegradable handle, soft bristles."}},
+{id:4,c:4,p:4900,e:"☕",bg:"#c9d6bd",n:{ru:"Многоразовый стакан для кофе",kk:"Кофеге арналған стақан",en:"Reusable coffee cup"},d:{ru:"Силиконовая крышка, 350 мл.",kk:"Силикон қақпақ, 350 мл.",en:"Silicone lid, 350 ml."}},
+{id:5,c:5,p:3200,e:"🍴",bg:"#e3d7b6",n:{ru:"Бамбуковый набор приборов",kk:"Бамбук құралдар жинағы",en:"Bamboo cutlery set"},d:{ru:"Вилка, ложка, нож и чехол.",kk:"Шанышқы, қасық, пышақ және қап.",en:"Fork, spoon, knife and pouch."}},
+{id:6,c:6,p:2400,e:"🧼",bg:"#efe6d2",n:{ru:"Диски для макияжа, 7 шт.",kk:"Макияж дискілері, 7 дана",en:"Makeup pads, 7 pcs"},d:{ru:"Бамбуковое волокно, мешочек для стирки.",kk:"Бамбук талшығы, жууға арналған қалта.",en:"Bamboo fibre, with a wash bag."}},
+{id:7,c:7,p:6500,e:"🥣",bg:"#bfd0b0",n:{ru:"Стеклянный контейнер 800 мл",kk:"Шыны контейнер 800 мл",en:"Glass container 800 ml"},d:{ru:"Для духовки и холодильника, с бамбуковой крышкой.",kk:"Пеш пен тоңазытқышқа, бамбук қақпақпен.",en:"Oven and fridge safe, bamboo lid."}},
+{id:8,c:8,p:2900,e:"🥬",bg:"#d5dbb0",n:{ru:"Мешочки для продуктов, 3 шт.",kk:"Өнімдерге арналған қалталар, 3 дана",en:"Produce bags, 3 pcs"},d:{ru:"Сетка из хлопка для овощей и фруктов.",kk:"Көкөніс пен жеміске арналған мақта тор.",en:"Cotton mesh for fruit and veg."}}];
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+let L=localStorage.getItem("el_lang")||"ru",cat=0,cart={},orders=0;
+try{cart=JSON.parse(localStorage.getItem("el_cart")||"{}");orders=+localStorage.getItem("el_orders")||0}catch(e){}
+const t=k=>T[L][k]||k,fmt=n=>n.toLocaleString("ru-RU")+" ₸",save=()=>{try{localStorage.setItem("el_cart",JSON.stringify(cart))}catch(e){}};
+function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),2000)}
+function card(p){return `<div class="card"><div class="pic" style="background:${p.bg}" aria-hidden="true">${p.e}</div><div class="body"><h3>${p.n[L]}</h3><p>${p.d[L]}</p><div class="price">${fmt(p.p)}</div><button class="btn" data-add="${p.id}">${t("add")}</button></div></div>`}
+function render(){
+ document.documentElement.lang=L;
+ $$("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
+ $$("[data-ph]").forEach(e=>e.placeholder=t(e.dataset.ph));
+ $$("#lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===L));
+ $("#chips").innerHTML=[0,1,2,3,4,5,6,7,8].map(i=>`<button class="chip ${cat===i?"on":""}" data-cat="${i}">${i?t("c"+i):t("all")}</button>`).join("");
+ const q=$("#q").value.trim().toLowerCase();
+ const f=P.filter(p=>(!cat||p.c===cat)&&(!q||p.n[L].toLowerCase().includes(q)));
+ $("#list").innerHTML=f.map(card).join("");$("#none").style.display=f.length?"none":"block";
+ $("#pop").innerHTML=P.slice(0,4).map(card).join("");
+ renderCart();if(done)calc();
+}
+function renderCart(){
+ const ids=Object.keys(cart).filter(i=>cart[i]>0);let sum=0,n=0;
+ $("#items").innerHTML=ids.length?ids.map(i=>{const p=P.find(x=>x.id==i),q=cart[i];sum+=p.p*q;n+=q;
+  return `<div class="it"><span class="e">${p.e}</span><div class="n"><b>${p.n[L]}</b><br>${fmt(p.p)}</div><div class="qty"><button data-m="${i}" aria-label="−">−</button> ${q} <button data-p="${i}" aria-label="+">+</button></div><button class="ic" data-x="${i}" aria-label="✕">✕</button></div>`}).join(""):`<p>${t("empty")}</p>`;
+ $("#total").textContent=fmt(sum);$("#cnt").textContent=n;
+}
+function addTo(id){cart[id]=(cart[id]||0)+1;save();renderCart();toast("✓ "+t("added"))}
+document.addEventListener("click",e=>{
+ const g=a=>e.target.closest("["+a+"]");let x;
+ if(x=g("data-add"))addTo(x.dataset.add);
+ else if(x=g("data-cat")){cat=+x.dataset.cat;render()}
+ else if(x=g("data-p")){cart[x.dataset.p]++;save();renderCart()}
+ else if(x=g("data-m")){cart[x.dataset.m]--;if(cart[x.dataset.m]<1)delete cart[x.dataset.m];save();renderCart()}
+ else if(x=g("data-x")){delete cart[x.dataset.x];save();renderCart()}
+ else if(x=g("data-l")){L=x.dataset.l;try{localStorage.setItem("el_lang",L)}catch(e){}render()}
+});
+const drawer=(o)=>{$("#drawer").classList.toggle("open",o);$("#veil").classList.toggle("on",o)};
+$("#bCart").onclick=()=>drawer(true);$("#xCart").onclick=$("#veil").onclick=()=>drawer(false);
+$("#burger").onclick=()=>$("#nav").classList.toggle("open");
+$$("#nav a").forEach(a=>a.onclick=()=>$("#nav").classList.remove("open"));
+$("#bSearch").onclick=()=>{$("#catalog").scrollIntoView();setTimeout(()=>$("#q").focus(),500)};
+$("#bUser").onclick=()=>toast("👤 "+t("orders")+": "+orders);
+$("#q").oninput=render;
+addEventListener("scroll",()=>$("#top").style.display=scrollY>500?"block":"none");
+$("#top").onclick=()=>scrollTo({top:0,behavior:"smooth"});
+// calculator
+const K={b:.083,g:.033,c:.11};let done=false;
+[["rB","vB"],["rG","vG"],["rC","vC"]].forEach(([r,v])=>$("#"+r).oninput=()=>$("#"+v).textContent=$("#"+r).value);
+function calc(){done=true;const b=+$("#rB").value,g=+$("#rG").value,c=+$("#rC").value;
+ const w=b*K.b+g*K.g+c*K.c,n=b+g+c,f=v=>v.toLocaleString(L==="en"?"en-US":"ru-RU",{maximumFractionDigits:1})+" "+t("kg");
+ $("#oW").textContent=f(w);$("#oM").textContent=f(w*4.33)+" "+t("mo");
+ $("#oI").textContent=Math.round(n*52)+" "+t("pcs");$("#oY").textContent=f(w*52)}
+$("#calc").onclick=calc;
+// forms
+function chk(pairs){let ok=true;pairs.forEach(([i,e,type])=>{const v=$("#"+i).value.trim();let m="";
+ if(!v)m=t("req");else if(type==="tel"&&v.replace(/\D/g,"").length<10)m=t("badPhone");else if(type==="mail"&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))m=t("badMail");
+ $("#"+e).textContent=m;if(m)ok=false});return ok}
+$("#cf").onsubmit=e=>{e.preventDefault();if(chk([["cn","e1"],["cp","e2","tel"],["ce","e3","mail"],["cm","e4"]])){$("#cok").style.display="block";$("#cf").reset();setTimeout(()=>$("#cok").style.display="none",5000)}};
+$("#checkout").onclick=()=>{if(!Object.keys(cart).length)return toast(t("empty"));drawer(false);$("#of").style.display="grid";$("#done").style.display="none";$("#dlg").showModal()};
+$("#of").onsubmit=e=>{e.preventDefault();if(chk([["on","o1"],["op","o2","tel"],["oa","o3"]])){cart={};save();orders++;try{localStorage.setItem("el_orders",orders)}catch(e){}renderCart();$("#of").reset();$("#of").style.display="none";$("#done").style.display="block"}};
+$("#xo").onclick=$("#xd").onclick=()=>$("#dlg").close();
+render();
+</script>
+</body>
+</html>
